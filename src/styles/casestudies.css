@@ -1,10 +1,28 @@
-/* HERO */
+/* ===============================
+   GLOBAL RESETS
+================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===============================
+   HERO – LIST PAGE
+================================ */
+
 .cs-hero {
   background: #0d2340;
   color: #fff;
   padding: 90px 8%;
   position: relative;
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .cs-hero span {
@@ -32,14 +50,19 @@
   background: #c8e34f;
   transform: rotate(45deg);
   z-index: 1;
-
 }
 
-/* LIST */
+.cs-hero > *:not(.cs-hero-shape) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===============================
+   CASE STUDY LIST
+================================ */
+
 .cs-list {
   padding: 70px 8%;
-  position: relative;
-  z-index: 10;          /* ✅ lifts search + cards */
   background: #fff;
 }
 
@@ -55,7 +78,6 @@
   border: 1px solid #ccc;
 }
 
-/* GRID */
 .cs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -63,19 +85,16 @@
   margin-top: 40px;
 }
 
-/* CARD */
 .cs-card {
   border: 1px solid #e5e7eb;
   border-radius: 18px;
   padding: 20px;
-  text-decoration: none;
-  color: inherit;
-  transition: 0.25s;
   background: #fff;
+  transition: 0.25s;
 }
 
 .cs-card:hover {
-  box-shadow: 0 12px 32px rgba(0,0,0,.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
 }
 
@@ -102,40 +121,265 @@
   margin-bottom: 8px;
 }
 
-/* DETAIL PAGE */
+/* ===============================
+   DETAIL PAGE – HERO
+================================ */
+
 .cs-detail-hero {
   background: #0d2340;
   color: #fff;
   padding: 90px 8%;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
 }
+
+.cs-hero-text h1 {
+  font-size: 44px;
+  line-height: 1.2;
+  margin-top: 12px;
+}
+
+.cs-detail-hero .meta {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.detail-image {
+  background: #102a4d;
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ===============================
+   DETAIL PAGE – LAYOUT
+   (THIS MATCHES TENTHPIN)
+================================ */
 
 .cs-detail-content {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 50px;
   padding: 80px 8%;
+  background: #fff;
+  position: relative;
 }
 
+
+/* ===============================
+   TABLE OF CONTENT (LEFT)
+================================ */
+
+.toc {
+  background: #c8e34f;
+  padding: 28px 24px;
+  border-radius: 16px;
+
+  position: fixed;
+  left: 8%;
+  width: 320px;
+  z-index: 100;
+
+  /* INITIAL POSITION (HALF HIDDEN) */
+  top: 80vh;
+  transform: translateY(0);
+
+  max-height: calc(100vh - 220px);
+  /* overflow-y: auto; */
+
+  transition: top 0.4s ease, transform 0.4s ease;
+
+  /* scrollbar-width: thin; */
+}
+
+
+/* Scrollbar (Chrome) */
+.toc::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.toc h3 {
+  font-size: 16px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Vertical line */
 .toc ul {
   list-style: none;
-  padding: 0;
+  padding-left: 14px;
+  border-left: 3px solid rgba(13, 35, 64, 0.3);
 }
 
 .toc li {
-  margin-bottom: 10px;
+  margin-bottom: 18px;
 }
 
 .toc a {
+  font-size: 15px;
+  font-weight: 500;
   color: #0d2340;
-  text-decoration: none;
+  display: block;
+  position: relative;
 }
 
-.toc a:hover {
-  text-decoration: underline;
+/* Active TOC item */
+.toc a.active {
+  font-weight: 700;
 }
-.cs-hero > *:not(.cs-hero-shape) {
-  position: relative;
-  z-index: 2;
+
+.toc a.active::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #0d2340;
+}
+.toc.is-centered {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ===============================
+   CONTENT (RIGHT)
+================================ */
+
+.cs-content {
+  margin-left: 384px; /* 320px TOC + gap */
+  max-width: 840px;
+}
+
+.cs-section {
+  margin-bottom: 80px;
+}
+
+.cs-section h2 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0d2340;
+  margin-bottom: 20px;
+}
+
+.cs-section p {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #374151;
+}
+
+/* =============================== */
+/* MOBILE RESPONSIVENESS */
+/* =============================== */
+
+@media (max-width: 768px) {
+  /* HERO – LIST PAGE */
+  .cs-hero {
+    padding: 60px 5%;
+  }
+
+  .cs-hero h1 {
+    font-size: 36px;
+  }
+
+  .cs-hero p {
+    max-width: none;
+  }
+
+  .cs-hero-shape {
+    right: -100px;
+    top: 40px;
+    width: 300px;
+    height: 300px;
+  }
+
+  /* CASE STUDY LIST */
+  .cs-list {
+    padding: 50px 5%;
+  }
+
+  .cs-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .cs-header input {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .cs-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cs-card {
+    padding: 16px;
+  }
+
+  .cs-image {
+    height: 180px;
+  }
+
+  /* DETAIL PAGE – HERO */
+  .cs-detail-hero {
+    padding: 60px 5%;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cs-hero-text h1 {
+    font-size: 32px;
+  }
+
+  .detail-image {
+    padding: 12px;
+  }
+
+  .detail-image img {
+    height: 240px;
+  }
+
+  /* DETAIL PAGE – LAYOUT */
+  .cs-detail-content {
+    padding: 60px 5%;
+  }
+
+  /* TABLE OF CONTENT (LEFT) */
+  .toc {
+    position: static;
+    width: 100%;
+    margin-bottom: 40px;
+    padding: 20px 16px;
+    max-height: none;
+  }
+
+  .toc.is-centered {
+    top: auto;
+    transform: none;
+  }
+
+  /* CONTENT (RIGHT) */
+  .cs-content {
+    margin-left: 0;
+  }
+
+  .cs-section h2 {
+    font-size: 28px;
+  }
+
+  .cs-section p {
+    font-size: 16px;
+  }
 }
